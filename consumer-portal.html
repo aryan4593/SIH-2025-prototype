@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumer Portal - Blockchain Agricultural Supply Chain</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <div class="logo-circle">
+                            <div class="logo-inner">
+                                <span class="logo-o">ओ</span>
+                                <div class="logo-lines">
+                                    <div class="line line-1"></div>
+                                    <div class="line line-2"></div>
+                                    <div class="line line-3"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="logo-text">
+                        <h1 data-translate="consumer_portal_title">Consumer Portal</h1>
+                        <p data-translate="subtitle">Government of Odisha</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="language-toggle">
+                        <button class="lang-btn active" data-lang="en">ENG</button>
+                        <button class="lang-btn" data-lang="hi">हिंदी</button>
+                        <button class="lang-btn" data-lang="or">ଓଡ଼ିଆ</button>
+                    </div>
+                    <button class="btn btn-secondary" onclick="logout()" data-translate="logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Section (Hidden after login) -->
+    <section id="login-section" class="login-section">
+        <div class="container">
+            <div class="login-container">
+                <div class="login-card">
+                    <h2 data-translate="consumer_login_title">Consumer Login</h2>
+                    <p data-translate="login_subtitle">Track your produce and verify authenticity</p>
+                    
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label data-translate="username">Username/Phone</label>
+                            <input type="text" id="username" required placeholder="Enter username or phone number">
+                        </div>
+                        <div class="form-group">
+                            <label data-translate="password">Password</label>
+                            <input type="password" id="password" required placeholder="Enter password">
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-translate="login_btn">Login</button>
+                    </form>
+                    
+                    <div class="demo-credentials">
+                        <h3 data-translate="demo_credentials">Demo Credentials</h3>
+                        <p><strong data-translate="demo_username">Username:</strong> consumer123</p>
+                        <p><strong data-translate="demo_password">Password:</strong> demo123</p>
+                        <button class="btn btn-secondary" onclick="useDemoCredentials()" data-translate="use_demo">Use Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section (Hidden before login) -->
+    <section id="dashboard-section" class="dashboard-section" style="display: none;">
+        <div class="container">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h2 data-translate="welcome_consumer">Welcome, <span id="consumer-name-display">Consumer</span>!</h2>
+                <p data-translate="dashboard_subtitle">Track your produce and verify its authenticity</p>
+            </div>
+
+            <!-- QR Scanner Section -->
+            <div class="qr-section">
+                <div class="qr-container">
+                    <h3 data-translate="scan_qr">Scan QR Code or Enter Code</h3>
+                    <div class="qr-input-group">
+                        <input type="text" id="qr-code" placeholder="Enter QR Code or Scan" data-translate-placeholder="qr_placeholder">
+                        <button class="btn btn-primary" onclick="lookupProduce()" data-translate="lookup_produce">Lookup Produce</button>
+                    </div>
+                    
+                    <!-- Demo QR Codes -->
+                    <div class="demo-qr-codes">
+                        <h4 data-translate="demo_qr_codes">Demo QR Codes to Try:</h4>
+                        <div class="qr-codes-list">
+                            <button class="demo-qr-btn" onclick="useDemoQR('FARM001-RICE-2024')">FARM001-RICE-2024</button>
+                            <button class="demo-qr-btn" onclick="useDemoQR('FARM002-WHEAT-2024')">FARM002-WHEAT-2024</button>
+                            <button class="demo-qr-btn" onclick="useDemoQR('FARM003-VEG-2024')">FARM003-VEG-2024</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search History -->
+            <div class="history-section">
+                <h3 data-translate="search_history">Recent Searches</h3>
+                <div id="search-history" class="search-history">
+                    <!-- Search history will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Produce Details Modal -->
+            <div id="produce-modal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 data-translate="produce_details">Produce Details</h3>
+                        <button class="close-btn" onclick="closeModal()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="produce-info" class="produce-info">
+                            <!-- Produce details will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo Data Section -->
+            <div class="demo-section">
+                <h3 data-translate="demo_data_title">How It Works</h3>
+                <p data-translate="demo_data_desc">See how produce tracking works with blockchain technology</p>
+                
+                <div class="demo-steps">
+                    <div class="demo-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4 data-translate="step_scan">Scan QR Code</h4>
+                            <p data-translate="step_scan_desc">Scan the QR code on your produce package</p>
+                        </div>
+                    </div>
+                    <div class="demo-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4 data-translate="step_verify">Verify Details</h4>
+                            <p data-translate="step_verify_desc">View complete journey from farm to your table</p>
+                        </div>
+                    </div>
+                    <div class="demo-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4 data-translate="step_trust">Trust & Quality</h4>
+                            <p data-translate="step_trust_desc">Ensure authenticity and quality of your food</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-features">
+                    <h4 data-translate="demo_features">What You Can Track:</h4>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">🌱</div>
+                            <h5 data-translate="feature_farm">Farm Origin</h5>
+                            <p data-translate="feature_farm_desc">Know exactly where your food comes from</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📅</div>
+                            <h5 data-translate="feature_harvest">Harvest Date</h5>
+                            <p data-translate="feature_harvest_desc">Check when the produce was harvested</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⭐</div>
+                            <h5 data-translate="feature_quality">Quality Grade</h5>
+                            <p data-translate="feature_quality_desc">Verify the quality grade of your produce</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🚚</div>
+                            <h5 data-translate="feature_journey">Journey Tracking</h5>
+                            <p data-translate="feature_journey_desc">See the complete supply chain journey</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-translate="footer_contact">Contact Information</h3>
+                    <p data-translate="footer_address">Government of Odisha<br>Department of Agriculture & Farmers' Empowerment<br>Bhubaneswar, Odisha - 751001</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="footer_links">Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html" data-translate="link_home">Home</a></li>
+                        <li><a href="farmer-portal.html" data-translate="link_farmer">Farmer Portal</a></li>
+                        <li><a href="#" data-translate="link_help">Help & Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="footer_support">Support</h3>
+                    <p data-translate="footer_helpline">Helpline: 1800-XXX-XXXX</p>
+                    <p data-translate="footer_email">Email: support@odisha-agri.gov.in</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer_copyright">&copy; 2024 Government of Odisha. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="consumer-portal.js"></script>
+</body>
+</html>

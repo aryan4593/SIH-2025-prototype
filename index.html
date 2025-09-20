@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Agricultural Supply Chain - Odisha Government</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <div class="logo-circle">
+                            <div class="logo-inner">
+                                <span class="logo-o">ओ</span>
+                                <div class="logo-lines">
+                                    <div class="line line-1"></div>
+                                    <div class="line line-2"></div>
+                                    <div class="line line-3"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="logo-text">
+                        <h1 data-translate="title">Blockchain Agricultural Supply Chain</h1>
+                        <p data-translate="subtitle">Government of Odisha</p>
+                    </div>
+                </div>
+                <div class="language-toggle">
+                    <button class="lang-btn active" data-lang="en">ENG</button>
+                    <button class="lang-btn" data-lang="hi">हिंदी</button>
+                    <button class="lang-btn" data-lang="or">ଓଡ଼ିଆ</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 data-translate="hero_title">Transparent Agricultural Supply Chain for Odisha</h2>
+                <p data-translate="hero_description">Empowering farmers, ensuring fair pricing, and building consumer trust through blockchain technology. Track your produce from farm to table with complete transparency.</p>
+                <div class="hero-buttons">
+                    <a href="farmer-portal.html" class="btn btn-primary" data-translate="farmer_portal_btn">Farmer Portal</a>
+                    <a href="consumer-portal.html" class="btn btn-secondary" data-translate="consumer_portal_btn">Consumer Portal</a>
+                </div>
+            </div>
+            <!-- <div class="hero-image">
+                <div class="supply-chain-visual">
+                    <div class="chain-step">
+                        <div class="step-icon">🌱</div>
+                        <span data-translate="step_farm">Farm</span>
+                    </div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-step">
+                        <div class="step-icon">🏪</div>
+                        <span data-translate="step_collection">Collection</span>
+                    </div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-step">
+                        <div class="step-icon">🚛</div>
+                        <span data-translate="step_transport">Transport</span>
+                    </div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-step">
+                        <div class="step-icon">🏬</div>
+                        <span data-translate="step_retail">Retail</span>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 data-translate="features_title">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🌾</div>
+                    <h3 data-translate="feature_farmer_title">Farmer Registration</h3>
+                    <p data-translate="feature_farmer_desc">Register produce batches with quality details and get fair pricing through transparent transactions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 data-translate="feature_qr_title">QR Code Tracking</h3>
+                    <p data-translate="feature_qr_desc">Scan QR codes to view complete produce journey from farm to consumer with real-time updates.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 data-translate="feature_analytics_title">Analytics Dashboard</h3>
+                    <p data-translate="feature_analytics_desc">Government monitoring and analytics for fraud prevention and policy making.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3 data-translate="feature_multilang_title">Multi-Language Support</h3>
+                    <p data-translate="feature_multilang_desc">Available in English, Hindi, and Odia for better accessibility across communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Farmer Portal Section -->
+    <section id="farmer-portal" class="farmer-portal">
+        <div class="container">
+            <h2 data-translate="farmer_portal_title">Farmer Portal</h2>
+            <div class="portal-content">
+                <div class="portal-form">
+                    <h3 data-translate="register_produce">Register New Produce Batch</h3>
+                    <form id="farmer-form">
+                        <div class="form-group">
+                            <label data-translate="farmer_name">Farmer Name</label>
+                            <input type="text" id="farmer-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-translate="produce_type">Produce Type</label>
+                            <select id="produce-type" required>
+                                <option value="" data-translate="select_produce">Select Produce Type</option>
+                                <option value="rice" data-translate="rice">Rice</option>
+                                <option value="wheat" data-translate="wheat">Wheat</option>
+                                <option value="vegetables" data-translate="vegetables">Vegetables</option>
+                                <option value="fruits" data-translate="fruits">Fruits</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-translate="quantity">Quantity (kg)</label>
+                            <input type="number" id="quantity" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-translate="quality_grade">Quality Grade</label>
+                            <select id="quality-grade" required>
+                                <option value="" data-translate="select_grade">Select Grade</option>
+                                <option value="A" data-translate="grade_a">Grade A (Premium)</option>
+                                <option value="B" data-translate="grade_b">Grade B (Good)</option>
+                                <option value="C" data-translate="grade_c">Grade C (Standard)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-translate="harvest_date">Harvest Date</label>
+                            <input type="date" id="harvest-date" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-translate="register_batch">Register Batch</button>
+                    </form>
+                </div>
+                <div class="portal-info">
+                    <h3 data-translate="farmer_benefits">Benefits for Farmers</h3>
+                    <ul>
+                        <li data-translate="benefit_fair_pricing">Fair and transparent pricing</li>
+                        <li data-translate="benefit_fast_payment">Faster payment settlements</li>
+                        <li data-translate="benefit_quality_recognition">Quality recognition and premium pricing</li>
+                        <li data-translate="benefit_traceability">Complete traceability of produce</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consumer Portal Section -->
+    <section id="consumer-portal" class="consumer-portal">
+        <div class="container">
+            <h2 data-translate="consumer_portal_title">Consumer Portal</h2>
+            <div class="portal-content">
+                <div class="qr-scanner">
+                    <h3 data-translate="scan_qr">Scan QR Code or Enter Code</h3>
+                    <div class="qr-input-group">
+                        <input type="text" id="qr-code" placeholder="Enter QR Code or Scan" data-translate-placeholder="qr_placeholder">
+                        <button class="btn btn-primary" onclick="lookupProduce()" data-translate="lookup_produce">Lookup Produce</button>
+                    </div>
+                    <div class="qr-result" id="qr-result" style="display: none;">
+                        <h4 data-translate="produce_details">Produce Details</h4>
+                        <div class="produce-info" id="produce-info"></div>
+                    </div>
+                </div>
+                <div class="consumer-info">
+                    <h3 data-translate="consumer_benefits">Benefits for Consumers</h3>
+                    <ul>
+                        <li data-translate="benefit_trust">Trusted quality and pricing information</li>
+                        <li data-translate="benefit_origin">Complete origin and journey tracking</li>
+                        <li data-translate="benefit_freshness">Freshness and quality assurance</li>
+                        <li data-translate="benefit_transparency">Transparent supply chain</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard Section -->
+    <section class="admin-dashboard">
+        <div class="container">
+            <h2 data-translate="admin_dashboard_title">Government Monitoring Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3 data-translate="kpi_traceable">Traceable Batches</h3>
+                    <div class="kpi-value">85%</div>
+                    <div class="kpi-trend">↗ +12% this month</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3 data-translate="kpi_price_reduction">Price Spread Reduction</h3>
+                    <div class="kpi-value">23%</div>
+                    <div class="kpi-trend">↗ +8% this month</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3 data-translate="kpi_farmer_adoption">Farmer Adoption</h3>
+                    <div class="kpi-value">2,847</div>
+                    <div class="kpi-trend">↗ +156 this month</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3 data-translate="kpi_payment_time">Avg. Payment Time</h3>
+                    <div class="kpi-value">3.2 days</div>
+                    <div class="kpi-trend">↘ -1.1 days this month</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3 data-translate="kpi_spoilage">Spoilage Reduction</h3>
+                    <div class="kpi-value">18%</div>
+                    <div class="kpi-trend">↗ +5% this month</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3 data-translate="kpi_fraud_cases">Fraud Cases Detected</h3>
+                    <div class="kpi-value">12</div>
+                    <div class="kpi-trend">↘ -3 this month</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2 data-translate="benefits_title">Expected Benefits</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">👨‍🌾</div>
+                    <h3 data-translate="benefit_farmers">For Farmers</h3>
+                    <ul>
+                        <li data-translate="benefit_farmers_1">Fairer pricing through transparent transactions</li>
+                        <li data-translate="benefit_farmers_2">Faster payment settlements</li>
+                        <li data-translate="benefit_farmers_3">Quality recognition and premium pricing</li>
+                    </ul>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏪</div>
+                    <h3 data-translate="benefit_distributors">For Distributors/Retailers</h3>
+                    <ul>
+                        <li data-translate="benefit_distributors_1">Reduced disputes and conflicts</li>
+                        <li data-translate="benefit_distributors_2">Better inventory management</li>
+                        <li data-translate="benefit_distributors_3">Improved supply chain efficiency</li>
+                    </ul>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛒</div>
+                    <h3 data-translate="benefit_consumers">For Consumers</h3>
+                    <ul>
+                        <li data-translate="benefit_consumers_1">Trusted quality and pricing information</li>
+                        <li data-translate="benefit_consumers_2">Complete origin and journey tracking</li>
+                        <li data-translate="benefit_consumers_3">Freshness and quality assurance</li>
+                    </ul>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏛️</div>
+                    <h3 data-translate="benefit_government">For Government</h3>
+                    <ul>
+                        <li data-translate="benefit_government_1">Fraud reduction and prevention</li>
+                        <li data-translate="benefit_government_2">Better policy-making with data insights</li>
+                        <li data-translate="benefit_government_3">Improved subsidy targeting</li>
+                    </ul>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌱</div>
+                    <h3 data-translate="benefit_environmental">Environmental Impact</h3>
+                    <ul>
+                        <li data-translate="benefit_env_1">Reduced spoilage through better tracking</li>
+                        <li data-translate="benefit_env_2">Optimized supply chain routes</li>
+                        <li data-translate="benefit_env_3">Reduced food waste</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Risks & Mitigation Section -->
+    <section class="risks">
+        <div class="container">
+            <h2 data-translate="risks_title">Risks & Mitigation</h2>
+            <div class="risks-grid">
+                <div class="risk-card">
+                    <div class="risk-icon">📶</div>
+                    <h3 data-translate="risk_connectivity">Connectivity Issues</h3>
+                    <p data-translate="risk_connectivity_desc">Limited internet access in rural areas</p>
+                    <div class="mitigation">
+                        <strong data-translate="mitigation">Mitigation:</strong>
+                        <span data-translate="mitigation_connectivity">Offline-first approach with SMS/USSD integration</span>
+                    </div>
+                </div>
+                <div class="risk-card">
+                    <div class="risk-icon">🔒</div>
+                    <h3 data-translate="risk_tampering">Data Tampering</h3>
+                    <p data-translate="risk_tampering_desc">Potential manipulation of supply chain data</p>
+                    <div class="mitigation">
+                        <strong data-translate="mitigation">Mitigation:</strong>
+                        <span data-translate="mitigation_tampering">Operator signatures, GPS verification, and photo hashes</span>
+                    </div>
+                </div>
+                <div class="risk-card">
+                    <div class="risk-icon">👥</div>
+                    <h3 data-translate="risk_adoption">Adoption Resistance</h3>
+                    <p data-translate="risk_adoption_desc">Reluctance to adopt new technology</p>
+                    <div class="mitigation">
+                        <strong data-translate="mitigation">Mitigation:</strong>
+                        <span data-translate="mitigation_adoption">Local language support, training programs, and incentives</span>
+                    </div>
+                </div>
+                <div class="risk-card">
+                    <div class="risk-icon">🔐</div>
+                    <h3 data-translate="risk_privacy">Privacy Concerns</h3>
+                    <p data-translate="risk_privacy_desc">Protection of personal information</p>
+                    <div class="mitigation">
+                        <strong data-translate="mitigation">Mitigation:</strong>
+                        <span data-translate="mitigation_privacy">Hashed IDs on-chain, PII stored off-chain</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-translate="footer_contact">Contact Information</h3>
+                    <p data-translate="footer_address">Government of Odisha<br>Department of Agriculture & Farmers' Empowerment<br>Bhubaneswar, Odisha - 751001</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="footer_links">Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-translate="link_farmer">Farmer Portal</a></li>
+                        <li><a href="#" data-translate="link_consumer">Consumer Portal</a></li>
+                        <li><a href="#" data-translate="link_dashboard">Dashboard</a></li>
+                        <li><a href="#" data-translate="link_help">Help & Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="footer_support">Support</h3>
+                    <p data-translate="footer_helpline">Helpline: 1800-XXX-XXXX</p>
+                    <p data-translate="footer_email">Email: support@odisha-agri.gov.in</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer_copyright">&copy; 2024 Government of Odisha. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

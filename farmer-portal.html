@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Portal - Blockchain Agricultural Supply Chain</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <div class="logo-circle">
+                            <div class="logo-inner">
+                                <span class="logo-o">ओ</span>
+                                <div class="logo-lines">
+                                    <div class="line line-1"></div>
+                                    <div class="line line-2"></div>
+                                    <div class="line line-3"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="logo-text">
+                        <h1 data-translate="farmer_portal_title">Farmer Portal</h1>
+                        <p data-translate="subtitle">Government of Odisha</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="language-toggle">
+                        <button class="lang-btn active" data-lang="en">ENG</button>
+                        <button class="lang-btn" data-lang="hi">हिंदी</button>
+                        <button class="lang-btn" data-lang="or">ଓଡ଼ିଆ</button>
+                    </div>
+                    <button class="btn btn-secondary" onclick="logout()" data-translate="logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Section (Hidden after login) -->
+    <section id="login-section" class="login-section">
+        <div class="container">
+            <div class="login-container">
+                <div class="login-card">
+                    <h2 data-translate="farmer_login_title">Farmer Login</h2>
+                    <p data-translate="login_subtitle">Access your agricultural supply chain dashboard</p>
+                    
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label data-translate="username">Username/Phone</label>
+                            <input type="text" id="username" required placeholder="Enter username or phone number">
+                        </div>
+                        <div class="form-group">
+                            <label data-translate="password">Password</label>
+                            <input type="password" id="password" required placeholder="Enter password">
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-translate="login_btn">Login</button>
+                    </form>
+                    
+                    <div class="demo-credentials">
+                        <h3 data-translate="demo_credentials">Demo Credentials</h3>
+                        <p><strong data-translate="demo_username">Username:</strong> farmer123</p>
+                        <p><strong data-translate="demo_password">Password:</strong> demo123</p>
+                        <button class="btn btn-secondary" onclick="useDemoCredentials()" data-translate="use_demo">Use Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section (Hidden before login) -->
+    <section id="dashboard-section" class="dashboard-section" style="display: none;">
+        <div class="container">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h2 data-translate="welcome_farmer">Welcome, <span id="farmer-name-display">Farmer</span>!</h2>
+                <p data-translate="dashboard_subtitle">Manage your produce batches and track your earnings</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-content">
+                        <h3 data-translate="total_batches">Total Batches</h3>
+                        <div class="stat-value" id="total-batches">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <h3 data-translate="total_earnings">Total Earnings</h3>
+                        <div class="stat-value" id="total-earnings">₹0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-content">
+                        <h3 data-translate="avg_rating">Average Rating</h3>
+                        <div class="stat-value" id="avg-rating">0.0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🚚</div>
+                    <div class="stat-content">
+                        <h3 data-translate="in_transit">In Transit</h3>
+                        <div class="stat-value" id="in-transit">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="showRegisterForm()" data-translate="register_new_batch">Register New Batch</button>
+                <button class="btn btn-secondary" onclick="showBatchesList()" data-translate="view_batches">View All Batches</button>
+            </div>
+
+            <!-- Register Form Modal -->
+            <div id="register-modal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 data-translate="register_produce">Register New Produce Batch</h3>
+                        <button class="close-btn" onclick="closeModal()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="farmer-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-translate="produce_type">Produce Type</label>
+                                    <select id="produce-type" required>
+                                        <option value="" data-translate="select_produce">Select Produce Type</option>
+                                        <option value="rice" data-translate="rice">Rice</option>
+                                        <option value="wheat" data-translate="wheat">Wheat</option>
+                                        <option value="vegetables" data-translate="vegetables">Vegetables</option>
+                                        <option value="fruits" data-translate="fruits">Fruits</option>
+                                        <option value="pulses" data-translate="pulses">Pulses</option>
+                                        <option value="spices" data-translate="spices">Spices</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label data-translate="quantity">Quantity (kg)</label>
+                                    <input type="number" id="quantity" required min="1">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-translate="quality_grade">Quality Grade</label>
+                                    <select id="quality-grade" required>
+                                        <option value="" data-translate="select_grade">Select Grade</option>
+                                        <option value="A" data-translate="grade_a">Grade A (Premium)</option>
+                                        <option value="B" data-translate="grade_b">Grade B (Good)</option>
+                                        <option value="C" data-translate="grade_c">Grade C (Standard)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label data-translate="harvest_date">Harvest Date</label>
+                                    <input type="date" id="harvest-date" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label data-translate="location">Farm Location</label>
+                                <input type="text" id="location" required placeholder="Enter your farm location">
+                            </div>
+                            <div class="form-group">
+                                <label data-translate="expected_price">Expected Price per kg (₹)</label>
+                                <input type="number" id="expected-price" required min="1">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" data-translate="register_batch">Register Batch</button>
+                                <button type="button" class="btn btn-secondary" onclick="closeModal()" data-translate="cancel">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Batches List -->
+            <div id="batches-section" class="batches-section" style="display: none;">
+                <h3 data-translate="your_batches">Your Produce Batches</h3>
+                <div id="batches-list" class="batches-list">
+                    <!-- Batches will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Demo Data Section -->
+            <div class="demo-section">
+                <h3 data-translate="demo_data_title">Demo Data Preview</h3>
+                <p data-translate="demo_data_desc">This shows how your data will look after registration</p>
+                <div class="demo-cards">
+                    <div class="demo-card">
+                        <h4 data-translate="sample_batch">Sample Batch #001</h4>
+                        <div class="demo-info">
+                            <p><strong data-translate="produce_type">Produce:</strong> Rice</p>
+                            <p><strong data-translate="quantity">Quantity:</strong> 50 kg</p>
+                            <p><strong data-translate="quality_grade">Grade:</strong> Grade A (Premium)</p>
+                            <p><strong data-translate="status">Status:</strong> <span class="status in-transit">In Transit</span></p>
+                            <p><strong data-translate="qr_code">QR Code:</strong> <code>FARM001-RICE-2024</code></p>
+                        </div>
+                    </div>
+                    <div class="demo-card">
+                        <h4 data-translate="sample_batch">Sample Batch #002</h4>
+                        <div class="demo-info">
+                            <p><strong data-translate="produce_type">Produce:</strong> Wheat</p>
+                            <p><strong data-translate="quantity">Quantity:</strong> 75 kg</p>
+                            <p><strong data-translate="quality_grade">Grade:</strong> Grade B (Good)</p>
+                            <p><strong data-translate="status">Status:</strong> <span class="status delivered">Delivered</span></p>
+                            <p><strong data-translate="qr_code">QR Code:</strong> <code>FARM002-WHEAT-2024</code></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-translate="footer_contact">Contact Information</h3>
+                    <p data-translate="footer_address">Government of Odisha<br>Department of Agriculture & Farmers' Empowerment<br>Bhubaneswar, Odisha - 751001</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="footer_links">Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html" data-translate="link_home">Home</a></li>
+                        <li><a href="consumer-portal.html" data-translate="link_consumer">Consumer Portal</a></li>
+                        <li><a href="#" data-translate="link_help">Help & Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="footer_support">Support</h3>
+                    <p data-translate="footer_helpline">Helpline: 1800-XXX-XXXX</p>
+                    <p data-translate="footer_email">Email: support@odisha-agri.gov.in</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer_copyright">&copy; 2024 Government of Odisha. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="farmer-portal.js"></script>
+</body>
+</html>
